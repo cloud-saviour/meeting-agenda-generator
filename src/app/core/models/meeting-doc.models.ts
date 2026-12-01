@@ -16,6 +16,8 @@ export interface MeetingDoc {
   club: string;
   sub: string;
   addr: string;
+  /** Mirrors the agenda's MeetingData.noEvaluations, so /checkin can hide its evaluator board. */
+  noEvaluations?: boolean;
 }
 
 /** Structural subset of an AgendaSnapshot — keeps core/ independent of the agenda-editor feature. */
@@ -27,8 +29,9 @@ export interface MeetingDocSource {
   club: string;
   sub: string;
   addr: string;
+  noEvaluations?: boolean;
 }
 
 export function meetingDocFromSnapshot(s: MeetingDocSource): MeetingDoc {
-  return { date: s.date, theme: s.theme, word: s.word, start: s.st, club: s.club, sub: s.sub, addr: s.addr };
+  return { date: s.date, theme: s.theme, word: s.word, start: s.st, club: s.club, sub: s.sub, addr: s.addr, noEvaluations: !!s.noEvaluations };
 }

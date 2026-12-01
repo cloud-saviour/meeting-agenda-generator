@@ -86,18 +86,20 @@
         }
         @if (seg.type === 'speakers' && spks.length) {
           <table class="stbl">
-            <thead><tr><th>Speaker</th><th>Level</th><th>Time</th><th>Title</th><th>Evaluator</th></tr></thead>
+            <thead><tr><th>Speaker</th>@if (!noEvaluations) { <th>Level</th> }<th>Time</th><th>Title</th>@if (!noEvaluations) { <th>Evaluator</th> }</tr></thead>
             <tbody>
               @for (s of spks; track s.id) {
                 <tr>
                   <td>{{ s.name || '—' }}</td>
-                  <td>{{ s.level || '—' }}</td>
+                  @if (!noEvaluations) { <td>{{ s.level || '—' }}</td> }
                   <td>{{ s.timeLo }}-{{ s.timeHi }} mins</td>
                   <td>{{ s.title || '—' }}</td>
-                  <td>
-                    @if (resolveRole(s.roleId, true); as srole) { <b>{{ srole }}:</b> }
-                    {{ s.evaluator || '—' }}
-                  </td>
+                  @if (!noEvaluations) {
+                    <td>
+                      @if (resolveRole(s.roleId, true); as srole) { <b>{{ srole }}:</b> }
+                      {{ s.evaluator || '—' }}
+                    </td>
+                  }
                 </tr>
               }
             </tbody>

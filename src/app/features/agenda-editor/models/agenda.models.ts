@@ -38,6 +38,14 @@ export interface MeetingData {
    * saved before this existed - treat a missing value as `{}`. Never rendered.
    */
   speakerSyncIds?: Record<string, string>;
+  /**
+   * "No speech evaluations" (e.g. a Christmas meeting). Hides the evaluators
+   * table and the Evaluation Session row, and the Level/Evaluator columns of
+   * the speakers table, in the preview and the DOCX export. The items are
+   * kept, only hidden. Also copied to the meetings doc so /checkin hides its
+   * evaluator board. Optional: absent (off) on every agenda saved before it.
+   */
+  noEvaluations?: boolean;
 }
 
 export interface AgendaRowItem {

@@ -7,6 +7,7 @@ import {
 import { saveAs } from 'file-saver';
 import { AgendaItem, AgendaSnapshot, CommitteeMember, Speaker } from '../models/agenda.models';
 import { computeAgendaTimeline } from '../utils/agenda-timeline';
+import { visibleAgendaItems } from '../utils/agenda-evaluations';
 import { APP_LOCALE } from '../../../core/utils/locale';
 import { RoleDefinitionService } from '../../../core/services/role-definition.service';
 import { CommitteeRosterService } from './committee-roster.service';
@@ -21,6 +22,8 @@ const TIME_W          = 900;
 const ACTIVITY_W      = 4300;
 const PERSON_W        = CONTENT_W - TIME_W - ACTIVITY_W;
 const SPK_WIDTHS      = [1900, 1200, 1400, 3900, 2146];
+/** Speakers table without Level/Evaluator, for a "no speech evaluations" agenda. */
+const SPK_NO_EVAL_WIDTHS = [3700, 1600, 5246];
 const EVAL_WIDTHS     = [2200, 1400, 4700, 2246];
 const FOOTER_WIDTHS   = [2250, 2050, 1150, 2250, 1750, 1096];
 
@@ -263,7 +266,7 @@ function buildAgendaBody(items: AgendaItem[], spks: Speaker[], d: AgendaSnapshot
       }
       case 'speakers': {
         flush();
-        if (spks.length) sections.push(buildSpeakersTable(spks, roleLabelById));
+        if (spks.length) sections.push(buildSpeakersTable(spks, roleLabelById, !!d.noEvaluations));
         break;
       }
       case 'evaluators': {
@@ -301,7 +304,11 @@ function evaluatorCell(s: Speaker, roleLabelById: Map<string, string>): string {
   return label || name || '—';
 }
 
-function buildSpeakersTable(spks: Speaker[], roleLabelById: Map<string, string>) {
+function buildSpeakersTable(spks: Speaker[], roleLabelById: Map<string, string>, noEvaluations: boolean) {
+  if (noEvaluations) {
+    return buildDataTable(['Speaker', 'Time', 'Title'], SPK_NO_EVAL_WIDTHS, spks,
+      (s) => [s.name || '—', `${s.timeLo}-${s.timeHi} mins`, s.title || '—']);
+  }
   return buildDataTable(['Speaker', 'Level', 'Time', 'Title', 'Evaluator'], SPK_WIDTHS, spks,
     (s) => [s.name || '—', s.level || '—', `${s.timeLo}-${s.timeHi} mins`, s.title || '—', evaluatorCell(s, roleLabelById)]);
 }
@@ -429,7 +436,7 @@ export class DocxService {
       dxPara([new TextRun({ text: '' })], { spacing: { before: 60, after: 60 } }),
       buildInfoBoxes(snapshot),
       ...buildMission(snapshot),
-      ...buildAgendaBody(snapshot.agItems, snapshot.spks, snapshot, roleLabelById),
+      ...buildAgendaBody(visibleAgendaItems(snapshot.agItems, snapshot.noEvaluations), snapshot.spks, snapshot, roleLabelById),
       ...buildMeetingNotes(snapshot),
       ...buildCommitteeFooter(this.committeeRoster.all(), snapshot, roleLabelById),
     ];

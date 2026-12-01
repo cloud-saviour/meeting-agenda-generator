@@ -29,6 +29,8 @@ export interface CheckinMeeting {
   club: string;
   sub: string;
   addr: string;
+  /** From the meetings doc (the agenda's "No speech evaluations"); absent means evaluations are on. */
+  noEvaluations?: boolean;
 }
 
 export interface CheckinSnapshot {

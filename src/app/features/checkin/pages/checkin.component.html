@@ -110,7 +110,9 @@
     <app-apologies-list></app-apologies-list>
     <app-role-board></app-role-board>
     <app-speaker-signup></app-speaker-signup>
-    <app-evaluator-slots></app-evaluator-slots>
+    @if (!state.meeting().noEvaluations) {
+      <app-evaluator-slots></app-evaluator-slots>
+    }
   }
 
 </div>
