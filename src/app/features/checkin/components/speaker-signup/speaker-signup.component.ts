@@ -44,10 +44,6 @@ export class SpeakerSignupComponent {
     return this.state.speakers();
   }
 
-  get isFull(): boolean {
-    return this.speakers.length >= this.state.meeting().maxSpeakers;
-  }
-
   get alreadySignedUp(): boolean {
     return this.speakers.some((s) => s.uid === this.state.currentUid);
   }
@@ -75,7 +71,7 @@ export class SpeakerSignupComponent {
       timePref: `${this.timeLo}-${this.timeHi}`,
     });
     if (!ok) {
-      this.error = this.isFull ? 'All speaker slots are full.' : 'You already signed up to speak.';
+      this.error = 'You already signed up to speak.';
       return;
     }
     this.title = '';

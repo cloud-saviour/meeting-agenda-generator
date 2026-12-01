@@ -527,7 +527,18 @@ describe('CheckinStateService (Firestore emulator)', () => {
     expect(admin.roles()['toastmaster'].uid).toBe(uidA);
   });
 
-  it('addSpeakerSignup() rejects a second signup from the same person and respects maxSpeakers', async () => {
+  it('addSpeakerSignup() has no speaker limit — more than the old default of 3 can sign up', async () => {
+    for (let i = 1; i <= 5; i++) {
+      const service = createService();
+      service.loadMeeting('m5-unlimited');
+      await service.checkIn(`Speaker ${i}`, `speaker${i}@example.com`);
+      expect(await service.addSpeakerSignup({ title: `Talk ${i}`, level: '', timePref: '5-7' })).toBe(true);
+    }
+    const snap = await getDoc(doc(firestore, 'clubs', testClubId, 'checkins', 'm5-unlimited'));
+    expect((snap.data()?.['speakers'] as unknown[]).length).toBe(5);
+  });
+
+  it('addSpeakerSignup() rejects a second signup from the same person', async () => {
     const service = createService();
     service.loadMeeting('m5');
     await service.checkIn('Naledi K.', 'naledi@example.com');
