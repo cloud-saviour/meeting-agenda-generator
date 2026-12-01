@@ -123,7 +123,6 @@ function buildAgendaItems(cmt) {
     { id: nextId(), type: 'row', title: "Grammarian's Report", person: '', roleId: 'grammarian', roleVisible: false, customRoleLabel: null, duration: 2 },
     { id: nextId(), type: 'row', title: "Filler Word Counter's Report", person: '', roleId: 'ahCounter', roleVisible: false, customRoleLabel: null, duration: 2 },
     { id: nextId(), type: 'row', title: 'Meeting Evaluator', person: '', roleId: 'generalEvaluator', roleVisible: false, customRoleLabel: null, duration: 5 },
-    { id: nextId(), type: 'row', title: 'Educational', person: '', roleId: 'toastmaster', roleVisible: false, customRoleLabel: null, duration: 10 },
     { id: nextId(), type: 'row', title: 'Planning for Next Meeting', person: vpEducation?.name || '', roleId: 'vpEducation', roleVisible: true, customRoleLabel: null, duration: 2 },
     { id: nextId(), type: 'row', title: 'Awards/Open Discussion', person: president?.name || '', roleId: 'president', roleVisible: true, customRoleLabel: null, duration: 4 },
     { id: nextId(), type: 'row', title: 'Meeting Adjourned', person: president?.name || '', roleId: 'president', roleVisible: true, customRoleLabel: null, duration: 0 },
