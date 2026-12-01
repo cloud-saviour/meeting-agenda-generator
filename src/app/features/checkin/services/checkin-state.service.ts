@@ -474,13 +474,13 @@ export class CheckinStateService implements OnDestroy {
   }
 
   // ── Speakers ──────────────────────────────────────────────────────────
-  /** Returns false if the caller isn't checked in, the slots are full, or they already signed up. */
+  /** Returns false if the caller isn't checked in or already signed up. There is no speaker limit:
+   *  `meeting.maxSpeakers` is still stored on old check-in docs but is no longer enforced. */
   addSpeakerSignup(data: { title: string; level: string; timePref: string }): Promise<boolean> {
     if (!this.currentName()) return Promise.resolve(false);
 
     return this.mutate((s) => {
       if (!this.isAttending(s)) return { next: s, result: false };
-      if (s.speakers.length >= s.meeting.maxSpeakers) return { next: s, result: false };
       if (s.speakers.some((sp) => sp.uid === this.currentUid)) return { next: s, result: false };
 
       const speaker: CheckinSpeaker = {
