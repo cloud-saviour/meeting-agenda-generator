@@ -2,6 +2,7 @@ import { Component, inject, ViewEncapsulation } from '@angular/core';
 import { AgendaStateService } from '../../services/agenda-state.service';
 import { AgendaDualItem, CommitteeMember } from '../../models/agenda.models';
 import { computeAgendaTimeline } from '../../utils/agenda-timeline';
+import { visibleAgendaItems } from '../../utils/agenda-evaluations';
 import { APP_LOCALE } from '../../../../core/utils/locale';
 import { RoleDefinitionService } from '../../../../core/services/role-definition.service';
 
@@ -44,8 +45,12 @@ export class AgendaPreviewComponent {
   get d() {
     return this.state.meeting();
   }
+  /** Only the items that print — see visibleAgendaItems(). */
   get agItems() {
-    return this.state.agItems();
+    return visibleAgendaItems(this.state.agItems(), this.d.noEvaluations);
+  }
+  get noEvaluations(): boolean {
+    return !!this.d.noEvaluations;
   }
   get spks() {
     return this.state.spks();

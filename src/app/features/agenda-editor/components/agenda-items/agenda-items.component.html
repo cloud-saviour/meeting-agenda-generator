@@ -22,7 +22,10 @@
 
   <div cdkDropList [cdkDropListDisabled]="!editMode" (cdkDropListDropped)="drop($event)">
     @for (item of items; track item.id) {
-      <div cdkDrag class="card p-2 mb-1" [ngClass]="typeClass(item.type)">
+      <div cdkDrag class="card p-2 mb-1" [ngClass]="typeClass(item.type)" [class.opacity-50]="isHidden(item)">
+        @if (isHidden(item)) {
+          <div class="small text-muted fst-italic mb-1">Not printed: no speech evaluations</div>
+        }
         @switch (item.type) {
           @case ('row') {
             <div class="d-flex align-items-center gap-1 agenda-row-line">

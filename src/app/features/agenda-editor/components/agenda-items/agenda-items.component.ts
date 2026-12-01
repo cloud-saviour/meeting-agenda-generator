@@ -3,6 +3,7 @@ import { NgClass } from '@angular/common';
 import { CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
 import { AgendaStateService } from '../../services/agenda-state.service';
 import { AgendaItem } from '../../models/agenda.models';
+import { isEvaluationItem } from '../../utils/agenda-evaluations';
 import { RoleDefinitionService } from '../../../../core/services/role-definition.service';
 
 @Component({
@@ -84,6 +85,11 @@ export class AgendaItemsComponent {
       row: 'row', dual: 'dual', speakers: 'tbl', evaluators: 'tbl', recess: 'break', notes: 'notes',
     };
     return map[type] ?? type;
+  }
+
+  /** True when "No speech evaluations" is on and this item is one it hides from the printed agenda. */
+  isHidden(item: AgendaItem): boolean {
+    return !!this.state.meeting().noEvaluations && isEvaluationItem(item);
   }
 
   typeClass(type: string): string {

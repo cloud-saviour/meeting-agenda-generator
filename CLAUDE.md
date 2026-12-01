@@ -1549,6 +1549,19 @@ mathematically consistent (table width === sum of column widths, on every
 nested table), or Word's layout engine breaks in ways that are very hard to
 debug from the rendered output alone.
 
+**"No speech evaluations"** (a checkbox in the editor's Prepared Speakers
+section, stored as optional `MeetingData.noEvaluations`) is for special
+meetings such as Christmas. `utils/agenda-evaluations.ts`'s
+`visibleAgendaItems()` hides the evaluators table and the "Evaluation
+Session" row (matched by title — renaming it takes it out of the switch;
+"Meeting Evaluator" is deliberately kept) before the timeline is computed, in
+both the preview and the DOCX export, so later times move earlier. The
+speakers table drops its Level and Evaluator columns (`SPK_NO_EVAL_WIDTHS`).
+Items are hidden, never deleted; the Agenda Items panel greys them out.
+`meetingDocFromSnapshot()` copies the flag into `clubs/{clubId}/meetings/{no}`
+on Save/Publish, and `/checkin` hides its evaluator board when it is set.
+Absent on older agendas, meaning off — they print exactly as before.
+
 ## Multi-club groundwork
 
 The app supports multiple independent clubs on one deployment now — **groundwork
