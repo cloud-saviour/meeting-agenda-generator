@@ -39,11 +39,16 @@ describe('defaultAgenda', () => {
 
   it('produces the expected item count and ordering', () => {
     const items = defaultAgenda([], nextIdCounter());
-    expect(items.length).toBe(22);
+    expect(items.length).toBe(21);
     expect(items[0].type).toBe('row');
     expect(items[8].type).toBe('dual');
     expect(items[9].type).toBe('speakers');
     expect(items[13].type).toBe('evaluators');
     expect(items[items.length - 1].type).toBe('row');
+  });
+
+  it("leaves out the Educational item, which most meetings do not have", () => {
+    const items = defaultAgenda([], nextIdCounter());
+    expect(items.some((i) => i.type === "row" && i.title === "Educational")).toBe(false);
   });
 });

@@ -177,16 +177,6 @@ export function defaultAgenda(cmt: CommitteeMember[], nextId: () => number): Age
     {
       id: nextId(),
       type: 'row',
-      title: 'Educational',
-      person: '',
-      roleId: 'toastmaster',
-      roleVisible: false,
-      customRoleLabel: null,
-      duration: 10,
-    },
-    {
-      id: nextId(),
-      type: 'row',
       title: 'Planning for Next Meeting',
       person: vpEducation?.name || '',
       roleId: 'vpEducation',
